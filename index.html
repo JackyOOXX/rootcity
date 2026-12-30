@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>根下城</title>
+<meta name="description" content="在千年巨樹的根下挖洞築城，讓錢在居民之間轉起來的經營遊戲。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235e3b2a'/%3E%3Ccircle cx='16' cy='11' r='8' fill='%2378a94c'/%3E%3Cpath d='M14 17h4l2 11h-8z' fill='%23c9955a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" hidden>
+ <div id="top">
+  <button id="tGold" class="st" data-p="book" aria-label="國庫"></button><button id="tPop" class="st" data-p="people" aria-label="居民"></button><button id="tHap" class="st" data-p="people" aria-label="幸福"></button><button id="tTier" class="st" data-p="goal" aria-label="繁榮階段"></button>
+  <div id="clock"><b id="cDay"></b><i id="cDial"><u></u></i></div>
+  <div id="spd"><button data-s="0" aria-label="暫停">Ⅱ</button><button data-s="1">1</button><button data-s="2">2</button><button data-s="4">4</button></div>
+  <button id="bMenu" aria-label="選單">≡</button>
+ </div>
+ <div id="goods"></div>
+ <button id="adv"></button>
+ <div id="feed"></div>
+ <div id="sub" hidden></div>
+ <div id="put" hidden><button id="putNo">取消</button><button id="putOk">蓋在這裡</button></div>
+ <div id="dock"></div>
+</div>
+<div id="panel" hidden><div id="ph"><b id="pt"></b><button id="px" aria-label="關閉">×</button></div><div id="pb"></div></div>
+<div id="title"><div id="tbox"><h1>根下城</h1><p>千年巨樹底下，五個夥伴，一座小金庫。</p><button id="goOn" hidden>繼續上次的城</button><button id="goNew">挖一座新城</button><label id="seedL">地圖編號 <input id="seed" inputmode="numeric" maxlength="7"></label></div></div>
+<div id="win" hidden></div>
+<script src="src/data.js"></script><script src="src/sim.js"></script><script src="src/art.js"></script><script src="src/render.js"></script><script src="src/audio.js"></script><script src="src/ui.js"></script>
+</body>
+</html>
