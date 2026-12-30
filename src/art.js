@@ -164,8 +164,8 @@ A.creature=(sp,look,job,pose,fr,sc)=>{const key=sp+look%6+job+pose+fr+sc;let k=C
 function draw(sp,look,job,pose,fr){
  const s=SP[sp],fur=s.f[look%3],J=JOB[job]||JOB[''],cl=job===''||job==='idle'?['#8a9a5c','#b0764e','#6a8f9a','#b98a3c','#9a6a8a','#7a7f56'][look%6]:J[0],a=fr/8*6.283,wk=pose==='walk'||pose==='carry';
  const bob=wk?-Math.abs(Math.sin(a))*3.4:pose==='idle'||pose==='work'?Math.sin(a)*.8:0;
- if(pose==='sleep'){el(-2,-9,20,9.5,cl);el(17,-10,13,11,fur);ears(sp,fur,s,17,-12,.8);ln([20,-9,25,-9],INK,2.2);cu([-20,-2,-14,-17,6,-15,10,-8,8,-1],lt(cl,.3),INK,2.2);return}
- if(pose==='bath'){const y=-12+Math.sin(a)*1.2;cu([-15,6,-15,-4+y*.3,0,-5+y*.3,15,-4+y*.3,15,6],fur);ears(sp,fur,s,2,y,1);el(2,y,16,14.5,fur);c.save();c.clip();el(-7,y+9,14,8,dk(fur,.15),0);el(5,y-10,9,5,lt(fur,.22),0);c.restore();if(sp==='mole'){cu([7,y-1,24,y-2,23,y+4,21,y+9,8,y+9],s.b,INK,2.2);el(22.5,y+2,5,4.4,'#ec8f92')}else{el(12,y+5,8.5,6.4,s.b,INK,1.8);el(18,y+1.6,3,2.5,'#3a2430',0)}cu([-6,y-1,-3,y-4,0,y-1],0,INK,2.4,1);cu([5,y-1,8,y-4,11,y-1],0,INK,2.4,1);el(3,y+5,3.4,2,'#f0847a',0);cu([-10,y-9,-9,y-18,2,y-18,13,y-18,14,y-9],'#f4fbfa');for(let i=0;i<6;i++)el(-18+i*7,5-(i%2)*4,6,5,'#f6ffff','#7ab6bc',1.6);return}
+ if(pose==='sleep'){el(-2,-9,20,9.5,cl);ears(sp,fur,s,15,-13,.8);head(sp,fur,s,15,-13,.8,'sleep');cu([-20,-2,-14,-17,6,-15,10,-8,8,-1],lt(cl,.3),INK,2.2);return}
+ if(pose==='bath'){const y=-17+Math.sin(a)*1.2;cu([-15,6,-15,-4+y*.3,0,-5+y*.3,15,-4+y*.3,15,6],fur);ears(sp,fur,s,2,y,1);head(sp,fur,s,2,y,1,'happy');cu([-10,y-9,-9,y-18,2,y-18,13,y-18,14,y-9],'#f4fbfa');for(let i=0;i<6;i++)el(-18+i*7,5-(i%2)*4,6,5,'#f6ffff','#7ab6bc',1.6);return}
  const back=pose==='climb';
  // 尾巴
  if(!back||1){const tw=Math.sin(a)*4;if(sp==='rabbit')el(-14,-13+bob,5.5,5.5,'#fff6e8');else if(sp==='otter')cu([-9,-13+bob,-24,-12+tw,-29,-3+tw,-21,-3+tw,-8,-6+bob],fur);else if(sp==='weasel'||sp==='boss')cu([-9,-14+bob,-24,-26+tw,-30,-13+tw,-24,-10+tw,-8,-6+bob],fur);else if(sp==='mole')cu([-10,-10,-18,-12+tw,-20,-6+tw],0,'#d99a94',3.4,1)}
@@ -179,16 +179,7 @@ function draw(sp,look,job,pose,fr){
  if(job==='lord')cu([-8,-29+bob,-24,-20+bob+Math.sin(a)*2,-20,-3+bob,-12,-2+bob,-8,-8+bob],'#8c1f30');
  // 頭
  const early=['work','fight','cheer'].includes(pose);if(early)arms();
- const hx=back?0:2,hy=-39+bob;ears(sp,fur,s,hx,hy,1,back);el(hx,hy,16,14.5,fur);c.save();c.clip();el(hx-9,hy+9,14,8,dk(fur,.15),0);el(hx+3,hy-10,9,5,lt(fur,.22),0);c.restore();
- if(!back){
-  if(sp==='hog')cu([hx-15,hy-2,hx-15,hy-19,hx-2,hy-19,hx+9,hy-19,hx+11,hy-10,hx+4,hy-14,hx-2,hy-9,hx-8,hy-9,hx-15,hy-2],'#7a5846');
-  const bl=pose==='idle'&&fr===7;
-  if(sp==='mole'){cu([hx+5,hy-1,hx+22,hy-2,hx+21,hy+4,hx+19,hy+9,hx+6,hy+9],s.b,INK,2.2);el(hx+20.5,hy+2,5,4.4,'#ec8f92')}
-  else{el(hx+10,hy+5,8.5,6.4,s.b,sp==='rabbit'?0:INK,1.8);el(hx+16,hy+1.6,3,2.5,sp==='rabbit'?'#e08a92':'#3a2430',0);cu([hx+8,hy+8,hx+11,hy+10.5,hx+14,hy+7.4],0,INK,1.8,1)}
-  if(sp==='otter'){ln([hx+9,hy+5,hx+1,hy+4],'#4a3430',1.2);ln([hx+9,hy+7,hx+2,hy+9],'#4a3430',1.2)}
-  if(sp==='weasel'||sp==='boss'){rr(hx-15,hy-6,29,8.5,3,'#3a2a36',0);ln([hx+1,hy-6.4,hx+9,hy-3.6],INK,2.6)}
-  if(bl||pose==='eat'&&fr%4<2)ln([hx+2.6,hy-1,hx+8,hy-1],INK,2.4);else{el(hx+5.4,hy-1.6,3,3.8,sp==='weasel'||sp==='boss'?'#ffd85a':'#2a1a22',0);el(hx+6.4,hy-3,1.2,1.3,'#fff',0);el(hx-5,hy-1.4,2.4,3.3,sp==='weasel'||sp==='boss'?'#ffd85a':'#2a1a22',0);el(hx-4.4,hy-2.7,1,1,'#fff',0)}
-  c.globalAlpha=.55;el(hx+1,hy+5,3.4,2,'#f0847a',0);c.globalAlpha=1}
+ const hx=back?0:2,hy=-39+bob;ears(sp,fur,s,hx,hy,1,back);head(sp,fur,s,hx,hy,1,back?'back':pose==='idle'&&fr===7?'blink':pose==='eat'&&fr%4<2||pose==='cheer'?'happy':pose==='fight'?'fight':'open');
  hat(J[1],hx,hy,look);
  if(!early)arms();
  function arms(){
@@ -196,19 +187,44 @@ function draw(sp,look,job,pose,fr){
  const sy=-23+bob;
  if(pose==='climb'){const u=fr%8<4?6:-6;arm(-9,sy,-14,sy-10-u);arm(9,sy,14,sy-10+u)}
  else if(pose==='carry'){p.crate(4,-15+bob,20);arm(2,sy,10,-16+bob);}
- else if(pose==='walk'){arm(-7,sy,-9-Math.sin(a)*8,-13+bob,dk(cl,.12));tool(job,8+Math.sin(a)*7,-13+bob,.3,1);arm(6,sy,8+Math.sin(a)*7,-13+bob)}
- else if(pose==='work'||pose==='fight'){const q=fr<5?-1.9+fr*.12:-1.9+(fr-4)*.85,X=8+Math.cos(q)*13,Y=sy+Math.sin(q)*13;tool(pose==='fight'&&job===''?'club':job,X,Y,q+1.2,0,pose);arm(6,sy,X,Y);arm(-6,sy,4,-15+bob,dk(cl,.12))}
- else if(pose==='eat'){arm(-6,sy,6,-20);const u=fr%4<2?4:0;arm(6,sy,14,-22-u);el(16,-26-u,5,3.6,'#d9964c',INK,1.8)}
- else if(pose==='cheer'){const u=Math.sin(a)*4;arm(-8,sy,-17,-38+u);arm(8,sy,18,-38-u)}
+ else if(pose==='walk'){arm(-7,sy,-9-Math.sin(a)*8,-13+bob,dk(cl,.12));tool(job,8+Math.sin(a)*7,-13+bob,job==='guard'||job==='lord'?.62:.3,1);arm(6,sy,8+Math.sin(a)*7,-13+bob)}
+ else if(pose==='work'||pose==='fight'){const q=fr<5?-.95+fr*.03:-.95+(fr-4)*.52,X=10+Math.cos(q)*14,Y=sy+Math.sin(q)*12;tool(pose==='fight'&&job===''?'club':job,X,Y,q+1.2,0,pose);arm(6,sy,X,Y);arm(-6,sy,4,-15+bob,dk(cl,.12))}
+ else if(pose==='eat'){arm(-6,sy,6,-20);const u=fr%4<2?4:0;arm(6,sy,14,-18-u);el(15,-22-u,5,3.6,'#d9964c',INK,1.8)}
+ else if(pose==='cheer'){const u=Math.sin(a)*4;arm(-8,sy,-21,-34+u);arm(8,sy,23,-34-u)}
  else{arm(-8,sy,-11,-12+bob,dk(cl,.12));arm(8,sy,11,-12+bob)}}}
+// 臉：略偏向前方的正面臉，五官都以 X=5 為中線左右對稱，所有姿勢共用
+function head(sp,fur,s,x,y,z,m){c.save();c.translate(x,y);c.scale(z,z);
+ el(0,0,17,15,dk(fur,.16));c.save();c.beginPath();c.ellipse(0,0,15.8,13.8,0,0,7);c.clip();el(1.5,-2.6,17,14.4,fur,0);
+ if(m==='back'){c.restore();if(sp==='hog')quill();c.restore();return}
+ const bad=sp==='weasel'||sp==='boss',X=4,E=6.3,ey=sp==='mole'?-.9:-.4,pale=mix(fur,s.b,sp==='rabbit'?.5:sp==='hog'?.85:.62);
+ if(bad){el(X-E,ey,7,5.6,'#3a2a36',0);el(X+E,ey,7,5.6,'#3a2a36',0);el(X,ey,6,4,'#3a2a36',0)}else{el(X-E+.4,ey+1.6,6.6,7.6,pale,0);el(X+E-.4,ey+1.6,6.6,7.6,pale,0);el(X,ey+7,10,7,pale,0)}
+ c.restore();if(sp==='hog')quill();
+ // 口鼻
+ const M={hog:[6.6,4.8],rabbit:[6.4,4.4],otter:[8.4,5.2],weasel:[7,4.8],boss:[8,5.2]}[sp],my=7;
+ if(sp==='mole'){cu([X-7.4,7,X-6,3.4,X+1,2.9,X+6,2.4,X+9.4,4,X+10.6,8.4,X+6.6,10.2,X+1,12.8,X-4,11.2,X-7.4,10,X-7.4,7],s.b,0);cu([X-4,8.4,X-1.4,12.2,X+3,11],0,INK,1.5,1);el(X+7,7.3,4.2,3.6,'#f0959a',INK,1.6);el(X+6,6.2,1.3,.9,'#ffd9d6',0)}else{
+ el(X+.6,my,M[0],M[1],s.b,0);
+ cu([X-2.4,my+1.6,X-.8,my+4,X+.6,my+1.8,X+2,my+4,X+3.6,my+1.6],0,INK,1.5,1);ln([X+.6,my-1,X+.6,my+1.6],INK,1.4);
+ if(sp==='rabbit')rr(X-1.5,my+2.5,4.2,2.1,.7,'#fff',INK,.8);
+ const N={hog:[2.9,2.3,'#3a2430'],rabbit:[2.3,1.7,'#e8848e'],otter:[3.7,2.6,'#3a2430'],weasel:[2.7,2.1,'#3a2430'],boss:[3.4,2.6,'#3a2430']}[sp];
+ el(X+.6,my-2.4,N[0],N[1],N[2],0);el(X-.4,my-3.4,N[0]*.32,N[1]*.28,'#a8909a',0)}
+ // 腮紅
+ c.globalAlpha=sp==='otter'?.34:.6;el(X-E-3.6,sp==='otter'?5.4:6.6,2.9,1.9,'#f0847a',0);if(sp!=='boss'&&sp!=='mole')el(X+E+2,sp==='otter'?5.4:6.6,2.2,1.8,'#f0847a',0);c.globalAlpha=1;
+ if(sp==='otter')for(const q of[-1,1]){ln([X+q*7.4,my+1,X+q*12.4,my+.4],'#3a2430',1);ln([X+q*7,my+3,X+q*11.4,my+4.2],'#3a2430',1)}
+ // 眼睛
+ for(const q of[-1,1]){const e=X+q*E;
+  if(m==='sleep')cu([e-3,ey,e,ey+3.4,e+3,ey],0,bad?'#ffe9a0':INK,2,1);else if(m==='happy')cu([e-3,ey+1.6,e,ey-3.4,e+3,ey+1.6],0,bad?'#ffe9a0':INK,2.1,1);else if(m==='blink')cu([e-2.8,ey+.2,e,ey+2.4,e+2.8,ey+.2],0,bad?'#ffe9a0':INK,2,1);
+  else if(bad){el(e,ey,3.4,3.6,'#ffe08a',0);el(e+.7,ey+.3,1.7,2.4,'#2a1a22',0);el(e+.1,ey-.8,.8,.8,'#fff',0);ln([e+q*3.8,ey-5,e-q*2.6,ey-2.6],INK,2.2)}
+  else{const w=sp==='mole'?2.7:3,h=sp==='mole'?3.4:4;el(e,ey,w,h,'#2a1a22',0);el(e-.8,ey-1.5,1.25,1.35,'#fff',0);el(e+.9,ey+1.7,.65,.65,'#d8c4c8',0);if(m==='fight')ln([e+q*3.2,ey-5.8,e-q*2.4,ey-4.2],INK,1.9)}}
+ function quill(){cu([-16,7,-21,4,-18,-1,-22,-6,-13,-13,-10,-20,-3,-17,3,-21,8,-15,14,-15,15,-6,11,-10,7,-7,3,-11,-1,-7,-6,-10,-9,-3,-14,1,-16,7],'#7a5846')}
+ c.restore()}
 function ears(sp,fur,s,x,y,z,back){c.save();c.translate(x,y);c.scale(z,z);if(sp==='rabbit'){for(const q of[-6,5]){cu([q-4,-8,q-10,-32,q-3,-36,q+4,-33,q+4,-9],fur);if(!back)cu([q-2,-13,q-5,-28,q-1.5,-31,q+1.4,-26,q+1.6,-13],'#eeb0a8',0)}}else if(sp==='mole'){el(-10,-9,4,4,dk(fur,.12))}else if(sp==='weasel'||sp==='boss'){po([-13,-7,-12,-22,-2,-12],fur);po([3,-12,11,-21,12,-7],fur);if(sp==='boss'){po([-9,-14,-18,-27,-3,-15],'#efe2c6');po([6,-14,16,-27,12,-11],'#efe2c6')}}else{el(-10,-11,5.4,5.4,fur);el(-9.6,-10.4,2.6,2.6,'#e0a49a',0);el(9,-12,5.2,5.2,fur);el(9,-11.4,2.5,2.5,'#e0a49a',0)}c.restore()}
-function hat(h,x,y,look){const Y=y-11;switch(h){
+function hat(h,x,y,look){let Y=y-11;switch(h){
  case'crown':po([x-10,Y,x-12,Y-14,x-5,Y-7,x,Y-17,x+5,Y-7,x+12,Y-14,x+10,Y],'#f5c945');el(x,Y-3,2.4,2.4,'#d8404a',0);break;
  case'straw':el(x,Y+1,20,5,'#e6c06a');cu([x-10,Y,x-9,Y-12,x,Y-12,x+9,Y-12,x+10,Y],'#efcf82');ln([x-9,Y-2,x+9,Y-2],'#b8503c',3);break;
  case'cap':cu([x-13,Y+2,x-12,Y-11,x,Y-11,x+12,Y-11,x+12,Y+1],'#a8463a');ln([x+6,Y+2,x+20,Y+2],INK,5.6);ln([x+7,Y+2,x+19,Y+2],'#c95a48',2.6);break;
  case'miner':cu([x-14,Y+3,x-13,Y-12,x,Y-12,x+13,Y-12,x+14,Y+3],'#e8b13c');rr(x-16,Y+1,33,4,2,'#c98f2c',INK,2);glow(x+10,Y-4,16,'rgba(255,240,170,1)',.7);el(x+9,Y-4,4,4,'#fff6c8',INK,2);break;
  case'chef':cu([x-10,Y+2,x-19,Y-8,x-9,Y-14,x-5,Y-22,x+3,Y-17,x+15,Y-18,x+10,Y+1],'#fffdf4');ln([x-9,Y,x+9,Y-1],'#c9c0b0',2.4);break;
- case'helm':cu([x-15,Y+6,x-15,Y-12,x,Y-13,x+14,Y-12,x+15,Y+5],'#aab4c4');ln([x-13,Y+4,x+13,Y+4],'#6d7688',3);cu([x-2,Y-12,x-14,Y-24,x-20,Y-8,x-12,Y-9,x-2,Y-9],'#c94450',INK,2);break;
+ case'helm':Y-=2;cu([x-15,Y+6,x-15,Y-12,x,Y-13,x+14,Y-12,x+15,Y+5],'#aab4c4');ln([x-13,Y+4,x+13,Y+4],'#6d7688',3);cu([x-2,Y-12,x-14,Y-24,x-20,Y-8,x-12,Y-9,x-2,Y-9],'#c94450',INK,2);break;
  case'beret':cu([x-13,Y+2,x-18,Y-9,x-2,Y-10,x+13,Y-9,x+11,Y+1],JOB.tailor[0]);ln([x-3,Y-9,x-2,Y-14],INK,3);break;
  case'towel':cu([x-15,Y+4,x-13,Y-9,x,Y-9,x+13,Y-9,x+14,Y+3],'#f4fbfa');ln([x-11,Y-1,x+11,Y-2],'#8ac0c8',2.4);break;
  case'nurse':rr(x-10,Y-9,20,11,4,'#fffdf8');rr(x-1.6,Y-7,3.2,7,0,'#c94a42',0);rr(x-3.5,Y-5,7,3,0,'#c94a42',0);break;
@@ -217,7 +233,7 @@ function hat(h,x,y,look){const Y=y-11;switch(h){
  case'feather':cu([x-15,Y+3,x-10,Y-10,x+2,Y-10,x+10,Y-8,x+18,Y+3],'#4f7a58');cu([x-6,Y-7,x-20,Y-16,x-19,Y-24,x-8,Y-18,x-3,Y-8],'#f0d070',INK,2);break;
  case'top':rr(x-9,Y-20,18,21,2,'#3a3450');rr(x-15,Y-1,30,5,2,'#3a3450');ln([x-8,Y-4,x+8,Y-4],'#f1c75a',3);break;
  case'grad':rr(x-10,Y-6,20,8,2,'#2f3a4a');po([x-18,Y-7,x,Y-13,x+18,Y-7,x,Y-2],'#3f4a5e');ln([x+12,Y-7,x+14,Y+4],'#f1c75a',2.4);break}}
-function tool(job,x,y,r,rest,pose){if(rest&&!['guard','raid','boss','lord'].includes(job))return;c.save();c.translate(x,y);c.rotate(r);
+function tool(job,x,y,r,rest,pose){if(rest&&!['guard','raid','boss','lord'].includes(job))return;c.save();c.translate(x,y);c.rotate(r);if(pose==='fight')c.translate(0,job==='guard'||job==='lord'?14:6);
  if(job==='guard'||(job==='lord'&&(pose==='fight'||rest))){ln([0,12,0,-28],INK,6);ln([0,12,0,-28],woodL,3);po([0,-42,-6,-28,6,-28],'#dfe5ee',INK,2.2)}
  else if(job==='raid'||job==='club'||job==='boss'){if(job==='club'){ln([0,5,0,-20],INK,9);ln([0,5,0,-20],wood,5.5)}else{ln([0,6,0,-3],INK,6);cu([-4,-4,-7,-22,6,-32,8,-14,4,-4],'#d5dbe4',INK,2.2)}}
  else if(job==='lumber'){ln([0,8,0,-20],INK,6);ln([0,8,0,-20],woodL,3);cu([0,-22,16,-26,13,-10,6,-12,0,-13],'#cfd5de')}
