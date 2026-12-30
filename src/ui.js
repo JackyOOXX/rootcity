@@ -142,5 +142,5 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  V.draw(dt)}
 addEventListener('resize',()=>{V.size();if(S)V.clamp()});document.addEventListener('visibilitychange',()=>{if(document.hidden)save();Snd.hush(document.hidden)});addEventListener('pagehide',save);
 R.G={S:null,start,open,dock,setSpeed,get ui(){return{tool,build,panel}}};
-V.size();title();document.fonts&&document.fonts.load('16px kai').catch(()=>{});requestAnimationFrame(loop);
+V.size();$('goNew').textContent='挖一座新城';title();if(window.early){if(localStorage[KEY])$('goOn').hidden=false;else $('goNew').click()}document.fonts&&document.fonts.load('16px kai').catch(()=>{});requestAnimationFrame(loop);
 })(window);

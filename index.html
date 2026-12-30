@@ -25,7 +25,7 @@
  <div id="dock"></div>
 </div>
 <div id="panel" hidden><div id="ph"><b id="pt"></b><button id="px" aria-label="關閉">×</button></div><div id="pb"></div></div>
-<div id="title"><div id="tbox"><h1>根下城</h1><p>千年巨樹底下，五個夥伴，一座小金庫。</p><button id="goOn" hidden>繼續上次的城</button><button id="goNew">挖一座新城</button><label id="seedL">地圖編號 <input id="seed" inputmode="numeric" maxlength="7"></label></div></div>
+<div id="title"><div id="tbox"><h1>根下城</h1><p>千年巨樹底下，五個夥伴，一座小金庫。</p><button id="goOn" hidden>繼續上次的城</button><button id="goNew" onclick="window.early=1;this.textContent='載入中，好了就開始…'">載入中…</button><label id="seedL">地圖編號 <input id="seed" inputmode="numeric" maxlength="7"></label></div></div>
 <div id="win" hidden></div>
 <script src="src/data.js"></script><script src="src/sim.js"></script><script src="src/art.js"></script><script src="src/render.js"></script><script src="src/audio.js"></script><script src="src/ui.js"></script>
 </body>
